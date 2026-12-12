@@ -10,6 +10,12 @@
     body { margin: 0; background: #101115; color: #f5f2ea; font: 16px/1.5 system-ui, sans-serif }
     main { max-width: 1000px; margin: auto; padding: clamp(20px, 5vw, 56px) 20px }
     header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+    .mast-right { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; --gold: #e2bd72; --mono: system-ui, sans-serif }
+    header .devlog-link { min-height: 42px; padding-inline: 14px }
+    @media (min-width: 760px) {
+      header .mast-right:has(.devlog-link) { width: auto }
+      header .devlog-link span { display: inline }
+    }
     .lang-switch { display: flex; padding: 3px; border: 1px solid #34363c; border-radius: 999px }
     button { border: 0; border-radius: 999px; background: transparent; padding: 10px 12px; color: inherit; cursor: pointer; font: 600 12px system-ui }
     button.on { color: #101115; background: #e2bd72 }
@@ -17,19 +23,21 @@
     small { color: #e2bd72; letter-spacing: .14em; text-transform: uppercase; font-weight: 600 }
     h1 { margin: 8px 0 28px; font: 500 clamp(36px, 6vw, 60px)/1.1 Georgia, serif }
     nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px }
-    a { border: 1px solid #34363c; border-radius: 14px; overflow: hidden; background: #1a1b20; text-decoration: none; color: inherit }
+    nav a { border: 1px solid #34363c; border-radius: 14px; overflow: hidden; background: #1a1b20; text-decoration: none; color: inherit }
     a:hover, a:focus-visible { outline: 2px solid #e2bd72; outline-offset: 3px }
     img { display: block; width: 100%; aspect-ratio: 2.3; object-fit: cover }
     strong { display: block; margin: 14px 18px 2px; font-size: 20px }
     strong::after { content: "→"; float: right; color: #e2bd72 }
-    span { display: block; margin: 0 18px 18px; font-size: 15px; color: #c3c4cc }
+    nav span { display: block; margin: 0 18px 18px; font-size: 15px; color: #c3c4cc }
   </style>
 </head>
 <body>
   <main>
     <header>
       <small data-i18n="kicker">Game design · Démos interactives</small>
-      <div id="lang" data-i18n-aria="language"></div>
+      <div class="mast-right">
+        <div id="lang" data-i18n-aria="language"></div>
+      </div>
     </header>
     <h1>Nano Banana 3</h1>
     <nav aria-label="Projets" data-i18n-aria="projects">

@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+import { mountDevlog } from "./devlog";
 import { i18n, type Lang } from "./i18n";
 
 const fr = {
@@ -42,6 +44,7 @@ const messages: Record<Lang, typeof fr> = {
 };
 
 i18n.init(messages);
+mountDevlog(i18n);
 i18n.mountSwitch(document.querySelector("#lang")!);
 function syncLinks() {
   for (const link of document.querySelectorAll<HTMLAnchorElement>("nav a")) {
