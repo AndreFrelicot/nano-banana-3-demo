@@ -1,0 +1,251 @@
+{
+  "id": "atelier",
+  "title": "L'atelier de l'alchimiste",
+  "size": [
+    1920,
+    1080
+  ],
+  "plate": "plate.webp",
+  "plateDepth": "plate_depth.png",
+  "depth": "depth.png",
+  "normals": "normals.webp",
+  "seg": "seg.png",
+  "segLegend": [
+    {
+      "key": "walkable",
+      "label": "praticable",
+      "rgb": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "key": "climbable",
+      "label": "grimpable",
+      "rgb": [
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "key": "solid",
+      "label": "solide",
+      "rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item",
+      "label": "objet interactif",
+      "rgb": [
+        255,
+        255,
+        0
+      ]
+    },
+    {
+      "key": "light",
+      "label": "source de lumière",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "key": "creature",
+      "label": "créature",
+      "rgb": [
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "key": "void",
+      "label": "fond / extérieur",
+      "rgb": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "file": "layer1.webp",
+      "name": "étagères du fond",
+      "depth": [
+        0.337,
+        0.204,
+        0.553
+      ]
+    },
+    {
+      "file": "layer2.webp",
+      "name": "plateforme haute et chat",
+      "depth": [
+        0.667,
+        0.51,
+        0.753
+      ]
+    },
+    {
+      "file": "layer3.webp",
+      "name": "plancher et chaudron",
+      "depth": [
+        0.733,
+        0.537,
+        0.969
+      ]
+    },
+    {
+      "file": "layer4.webp",
+      "name": "lanternes suspendues",
+      "depth": [
+        0.694,
+        0.357,
+        0.824
+      ]
+    },
+    {
+      "file": "layer5.webp",
+      "name": "racines du premier plan",
+      "depth": [
+        0.867,
+        0.773,
+        0.984
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "x": 0.245,
+      "y": 0.3,
+      "color": [
+        1.0,
+        0.75,
+        0.42
+      ],
+      "power": 1.0
+    },
+    {
+      "x": 0.625,
+      "y": 0.07,
+      "color": [
+        1.0,
+        0.75,
+        0.42
+      ],
+      "power": 0.9
+    },
+    {
+      "x": 0.445,
+      "y": 0.52,
+      "color": [
+        1.0,
+        0.75,
+        0.42
+      ],
+      "power": 0.7
+    },
+    {
+      "x": 0.262,
+      "y": 0.66,
+      "color": [
+        1.0,
+        0.55,
+        0.25
+      ],
+      "power": 1.1
+    }
+  ],
+  "secrets": [
+    {
+      "id": "chat",
+      "mode": 3,
+      "x": 0.722,
+      "y": 0.19,
+      "r": 0.045,
+      "title": "Le gardien endormi",
+      "text": "L'Œil de l'IA le classe à part : ce n'est pas un objet, c'est une créature.",
+      "status": "live",
+      "clue": "Sur la plateforme, quelque chose dort. Ce n'est pas un objet, et la machine le sait."
+    },
+    {
+      "id": "sceau",
+      "mode": 1,
+      "x": 0.046,
+      "y": 0.534,
+      "r": 0.045,
+      "title": "Le sceau gravé",
+      "text": "Une lune et trois étoiles gravées dans l'écorce : elles n'existent que dans les normales.",
+      "status": "live",
+      "clue": "Le grand tronc de gauche porte une marque qu'aucune peinture ne montre. Il lui faut une lumière."
+    },
+    {
+      "id": "galerie",
+      "mode": 2,
+      "x": 0.352,
+      "y": 0.298,
+      "r": 0.05,
+      "title": "La galerie creuse",
+      "text": "L'écho revient trop tard : la profondeur cache un tunnel que la peinture ne montre pas.",
+      "status": "live",
+      "clue": "Au-dessus de l'étagère de gauche, le mur sonne creux."
+    },
+    {
+      "id": "porte",
+      "mode": 4,
+      "x": 0.526,
+      "y": 0.703,
+      "r": 0.04,
+      "title": "La porte des souris",
+      "text": "Le buffet la cache, mais la plate (le mur sans les objets) la révèle.",
+      "status": "live",
+      "clue": "Derrière le petit buffet, quelqu'un de très petit entre et sort."
+    },
+    {
+      "id": "constellation",
+      "mode": 5,
+      "x": 0.828,
+      "y": 0.584,
+      "r": 0.06,
+      "title": "La constellation",
+      "text": "Sept étoiles en triangle autour d'un œil : elles n'apparaissent que la nuit.",
+      "status": "live",
+      "clue": "Quand les lanternes s'éteignent, les étoiles de la fenêtre dessinent un signe."
+    },
+    {
+      "id": "signature",
+      "mode": 6,
+      "x": 0.494,
+      "y": 0.821,
+      "r": 0.07,
+      "title": "La signature du peintre",
+      "text": "« Lumen », gravé dans la profondeur du plancher.",
+      "status": "live",
+      "clue": "Le peintre a signé, mais pas avec de la peinture : dans le bois du plancher."
+    },
+    {
+      "id": "cle",
+      "mode": 7,
+      "x": 0.264,
+      "y": 0.678,
+      "r": 0.045,
+      "title": "La clé entre deux couches",
+      "text": "Peinte sur le calque du fond, cachée par le chaudron : il fallait déplier le tableau.",
+      "status": "live",
+      "layer": 0,
+      "clue": "Une clé pend derrière le chaudron, entre deux épaisseurs du tableau."
+    }
+  ],
+  "secret_depth": "secret_depth.png",
+  "secret_plate_depth": "secret_plate_depth.png",
+  "night_plate": "night_plate.webp",
+  "night_scene": "night_scene.webp"
+}

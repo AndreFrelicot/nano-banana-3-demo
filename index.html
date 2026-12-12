@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nano Banana 3 pour le game design. Quatre démos interactives en 2D, en 3D et en audio.">
+  <title>Nano Banana 3 · Démos</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #101115; color: #f5f2ea; font: 16px/1.5 system-ui, sans-serif }
+    main { max-width: 1000px; margin: auto; padding: clamp(20px, 5vw, 56px) 20px }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+    .lang-switch { display: flex; padding: 3px; border: 1px solid #34363c; border-radius: 999px }
+    button { border: 0; border-radius: 999px; background: transparent; padding: 10px 12px; color: inherit; cursor: pointer; font: 600 12px system-ui }
+    button.on { color: #101115; background: #e2bd72 }
+    button:focus-visible { outline: 2px solid #e2bd72; outline-offset: 2px }
+    small { color: #e2bd72; letter-spacing: .14em; text-transform: uppercase; font-weight: 600 }
+    h1 { margin: 8px 0 28px; font: 500 clamp(36px, 6vw, 60px)/1.1 Georgia, serif }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px }
+    a { border: 1px solid #34363c; border-radius: 14px; overflow: hidden; background: #1a1b20; text-decoration: none; color: inherit }
+    a:hover, a:focus-visible { outline: 2px solid #e2bd72; outline-offset: 3px }
+    img { display: block; width: 100%; aspect-ratio: 2.3; object-fit: cover }
+    strong { display: block; margin: 14px 18px 2px; font-size: 20px }
+    strong::after { content: "→"; float: right; color: #e2bd72 }
+    span { display: block; margin: 0 18px 18px; font-size: 15px; color: #c3c4cc }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small data-i18n="kicker">Game design · Démos interactives</small>
+      <div id="lang" data-i18n-aria="language"></div>
+    </header>
+    <h1>Nano Banana 3</h1>
+    <nav aria-label="Projets" data-i18n-aria="projects">
+      <a href="./hollowback/?lang=fr">
+        <img src="/hollowback/assets/realistic_poster.jpg" alt="" style="object-position: center 30%">
+        <strong>Hollowback</strong>
+        <span data-i18n="model">Dossier 3D et comparaison des quatre textures</span>
+      </a>
+      <a href="./seven-sights/?lang=fr">
+        <img src="/seven-sights/scenes/atelier/plate.webp" alt="">
+        <strong>Seven Sights</strong>
+        <span data-i18n="sights">Normales, profondeur et segmentation</span>
+      </a>
+      <a href="./living-painting/?lang=fr#h=6">
+        <img src="/living-painting/scene/scene.webp" alt="">
+        <strong data-i18n="paintingTitle">Tableau Vivant</strong>
+        <span data-i18n="painting">Cycle jour-nuit sur une illustration 2D</span>
+      </a>
+      <a href="./spectral-bestiary/?lang=fr#frog">
+        <img src="/spectral-bestiary/creatures/frog/strip.webp" alt="">
+        <strong data-i18n="audioTitle">Bestiaire spectral</strong>
+        <span data-i18n="audio">Effets sonores à partir de spectrogrammes</span>
+      </a>
+    </nav>
+  </main>
+  <script type="module" src="/shared/home.ts"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tableau Vivant — une peinture, vingt-quatre heures</title>
+  <meta name="description" content="Une seule illustration Nano Banana 3, rééclairée en temps réel du lever au coucher du soleil grâce à ses normales, sa profondeur, sa segmentation et ses calques.">
+</head>
+<body>
+  <canvas id="view" aria-label="Tableau vivant" data-i18n-aria="canvas.aria"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="top">
+    <div class="title"><span class="title-main" data-i18n="app.title">Tableau Vivant</span><span class="title-sub" data-i18n="app.subtitle">une peinture · vingt-quatre heures</span></div>
+    <div class="actions">
+      <div id="lang" data-i18n-aria="lang.aria" aria-label="Langue"></div>
+      <button id="gbuffer" class="chip" title="Raccourci : G" data-i18n-title="gbuffer.title">G-buffer</button>
+    </div>
+  </header>
+  <footer class="dock">
+    <button id="play" class="play" type="button">❚❚</button>
+    <div class="track">
+      <input id="hour" type="range" min="0" max="24" step="0.01" value="6" aria-label="Heure" data-i18n-aria="hour.aria">
+      <div id="marks" class="marks" aria-hidden="true"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div>
+    </div>
+    <div id="clock" class="clock">06:00</div>
+  </footer>
+  <div id="loading" class="loading"><div class="loading-title" data-i18n="app.title">Tableau Vivant</div><div class="loading-track"><div id="loading-bar" class="loading-bar"></div></div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

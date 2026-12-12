@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seven Sights</title>
+  <meta name="description" content="Un tableau, sept regards. Chaque regard est une carte produite par Nano Banana 3, et chaque carte cache un secret.">
+</head>
+<body>
+  <canvas id="view" aria-label="Scène interactive" data-i18n-aria="ui.canvas"></canvas>
+  <div id="markers" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand"><span class="logo">◉</span> Seven Sights <span class="scene" id="scene-title"></span></div>
+    <div class="right">
+      <div id="lang" data-i18n-aria="ui.lang"></div>
+      <button id="counter" class="chip counter" data-i18n-title="ui.counterTitle"></button>
+      <button id="help" class="chip ghost" data-i18n-title="ui.help">?</button>
+      <button id="reset" class="chip ghost" data-i18n-title="ui.reset">↺</button>
+    </div>
+  </header>
+
+  <footer class="bottom">
+    <p id="hint" class="hint"></p>
+    <nav id="sights" class="sights" data-i18n-aria="ui.sights"></nav>
+  </footer>
+
+  <div id="seek" class="seek" aria-hidden="true"><div class="seek-ring"></div></div>
+
+  <aside id="journal" class="journal" data-i18n-aria="journal.aria">
+    <div class="journal-head">
+      <div>
+        <div class="journal-title" data-i18n="journal.title">Carnet</div>
+        <div class="journal-sub" data-i18n="journal.sub">Sept secrets, un par regard.</div>
+      </div>
+      <button id="journal-close" class="chip ghost" data-i18n-title="journal.close">×</button>
+    </div>
+    <ol id="journal-list" class="journal-list"></ol>
+  </aside>
+
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="intro-head">
+        <div class="intro-kicker" data-i18n="intro.kicker">Un tableau, sept regards</div>
+        <div id="intro-lang" data-i18n-aria="ui.lang"></div>
+      </div>
+      <h1 id="intro-title">Seven Sights</h1>
+      <ol class="intro-rules">
+        <li data-i18n-html="intro.r1"></li>
+        <li data-i18n-html="intro.r2"></li>
+        <li data-i18n-html="intro.r3"></li>
+      </ol>
+      <button id="intro-go" class="intro-go" data-i18n="intro.go">Entrer dans le tableau</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div id="toast-sight" class="toast-sight"></div>
+    <div id="toast-title" class="toast-title"></div>
+    <div id="toast-text" class="toast-text"></div>
+  </div>
+
+  <div id="loading" class="loading">
+    <div class="loading-title">Seven Sights</div>
+    <div class="loading-track"><div id="loading-bar" class="loading-bar"></div></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

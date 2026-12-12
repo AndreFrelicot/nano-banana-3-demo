@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bestiaire Spectral — chaque cri a été peint</title>
+  <meta name="description" content="Huit créatures dont l'animation et le cri sortent d'une seule image Nano Banana 3 : une sprite sheet et un spectrogramme synchronisé, reconverti en son.">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="kicker" data-i18n="masthead.kicker">Bestiaire Spectral · Nano Banana 3</div>
+      <div id="lang" data-i18n-aria="lang.aria" aria-label="Langue"></div>
+    </div>
+    <h1 data-i18n-html="masthead.title">Chaque cri a été <em>peint</em>.</h1>
+    <p class="lede" data-i18n="masthead.lede">Une seule image par créature : en haut, neuf frames d'animation ; en bas, le spectrogramme de son cri, dessiné par le même modèle et calé sur les mêmes instants. Le son que vous entendez a été reconstruit à partir de ces pixels.</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="specimen">
+      <div class="plate"><canvas id="sprite" width="320" height="320" data-i18n-aria="sprite.aria" aria-label="Animation de la créature"></canvas></div>
+      <div class="controls">
+        <button id="play" class="play" aria-label="Écouter le cri">▶ Écouter</button>
+        <label class="loop"><input type="checkbox" id="loop"> <span data-i18n="loop.label">en boucle</span></label>
+      </div>
+      <div class="versions" role="group" data-i18n-aria="quality.label">
+        <button type="button" data-version="native" aria-pressed="true">
+          <span data-i18n="quality.native"></span><small>WAV · 48 kHz</small>
+        </button>
+        <button type="button" data-version="legacy" aria-pressed="false">
+          <span data-i18n="quality.legacy"></span><small>MP3 · 32 kHz</small>
+        </button>
+      </div>
+      <p class="comparison" data-i18n="quality.hint"></p>
+      <a id="download" class="download" download data-i18n="quality.download"></a>
+      <p id="audio-error" hidden role="alert" data-i18n="quality.error"></p>
+    </section>
+    <section class="notes">
+      <div class="index" id="index"></div>
+      <h2 id="name"></h2>
+      <div class="latin" id="latin"></div>
+      <p class="sound" id="sound"></p>
+      <figure class="spec">
+        <figcaption><span class="tag painted" data-i18n="spec.painted.tag">peint</span> <span data-i18n="spec.painted.caption">spectrogramme généré par Nano Banana 3</span></figcaption>
+        <div class="specbox"><img id="strip" data-i18n-alt="spec.painted.alt" alt="Spectrogramme peint"><div class="playhead"></div><div class="frames" id="frames"></div></div>
+      </figure>
+      <figure class="spec">
+        <figcaption><span class="tag heard" data-i18n="spec.heard.tag">entendu</span> <span data-i18n="spec.heard.caption">le son reconstruit, ré-analysé sur la même grille</span></figcaption>
+        <div class="specbox"><img id="check" data-i18n-alt="spec.heard.alt" alt="Spectrogramme du son reconstruit"><div class="playhead"></div></div>
+      </figure>
+      <details class="recipe">
+        <summary data-i18n="recipe.summary">Ce que le prompt demandait</summary>
+        <ol id="recipe"></ol>
+        <p class="range" id="range"></p>
+      </details>
+    </section>
+  </main>
+
+  <nav class="roster" id="roster" data-i18n-aria="roster.aria" aria-label="Créatures"></nav>
+
+  <footer class="foot">
+    <p data-i18n="foot.credits">Sprites et spectrogrammes : Nano Banana 3, une image 2K par créature (≈ 0,08 $). Son : inversion de la palette Inferno, pistes tonales resynthétisées en sinus, résidu par Griffin-Lim. Pas de voix : le modèle ne dessine pas assez finement les formants.</p>
+    <p class="keys" data-i18n-html="foot.keys"><kbd>Espace</kbd> écouter · <kbd>←</kbd> <kbd>→</kbd> créature précédente / suivante</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23d9772b%22/%3E%3C/svg%3E" />
+    <title>Hollowback — texturer un vrai modèle 3D avec une seule image Nano Banana 3</title>
+    <meta
+      name="description"
+      content="Un maillage 3D sans texture, une planche de 12 vues d'argile, un seul appel Nano Banana 3 : le processus complet, les assets et les modèles interactifs."
+    />
+  </head>
+  <body>
+    <header class="masthead">
+      <span class="kicker" data-i18n="mast.kicker">Nano Banana 3 · devlog · texturage 3D</span>
+      <div class="mast-right">
+        <nav>
+          <a href="#viewer" data-i18n="nav.model">Modèle</a>
+          <a href="#process" data-i18n="nav.process">Processus</a>
+          <a href="#results" data-i18n="nav.results">Turntables</a>
+          <a href="#numbers" data-i18n="nav.numbers">Chiffres</a>
+        </nav>
+        <div id="lang"></div>
+      </div>
+    </header>
+
+    <section class="hero" id="viewer">
+      <div class="hero-text">
+        <h1>Hollowback</h1>
+        <p class="lede" data-i18n-html="hero.lede">
+          Un maillage 3D <em>sans texture</em>, douze vues d'argile réunies en une seule planche, et
+          <strong>un appel</strong> à Nano Banana 3 pour la peindre. Puis chaque pixel retourne sur le modèle.
+        </p>
+        <p class="hint" data-i18n="hero.hint">Glisser : tourner · clic droit ou Maj : déplacer · molette ou pincer : zoomer</p>
+      </div>
+
+      <div class="stage">
+        <div class="canvas-host" id="hero-canvas">
+          <div class="loading" data-i18n="hero.loading">Chargement du modèle…</div>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Affichage du modèle" data-i18n-aria="tb.aria">
+          <div class="seg" data-group="look">
+            <button data-look="clay" title="Touche 1" data-i18n="look.clay" data-i18n-title="key.1">Argile</button>
+            <button data-look="realistic" class="on" title="Touche 2" data-i18n="look.realistic" data-i18n-title="key.2">Réaliste</button>
+            <button data-look="delft" title="Touche 3" data-i18n="look.delft" data-i18n-title="key.3">Delft · kintsugi</button>
+            <button data-look="tin" title="Touche 4" data-i18n="look.tin" data-i18n-title="key.4">Jouet en tôle</button>
+            <button data-look="alebrije" title="Touche 5" data-i18n="look.alebrije" data-i18n-title="key.5">Alebrije</button>
+          </div>
+          <div class="seg" data-group="debug">
+            <button data-look="coverage" title="Combien de vues voient chaque texel" data-i18n="look.coverage" data-i18n-title="look.coverage.title">Couverture</button>
+            <button data-look="bestview" title="Quelle vue a fourni chaque texel" data-i18n="look.bestview" data-i18n-title="look.bestview.title">Meilleure vue</button>
+          </div>
+          <div class="seg">
+            <button id="t-normal" class="on" title="Touche N" data-i18n="tb.normal" data-i18n-title="key.n">Normal map</button>
+            <button id="t-wire" title="Touche W" data-i18n="tb.wire" data-i18n-title="key.w">Fil de fer</button>
+            <button id="t-rig" title="Touche C" data-i18n="tb.rig" data-i18n-title="key.c">12 caméras</button>
+            <button id="t-spin" title="Touche R" data-i18n="tb.spin" data-i18n-title="key.r">Rotation</button>
+            <button id="t-home" title="Touche F" data-i18n="tb.home" data-i18n-title="key.f">Recadrer</button>
+          </div>
+        </div>
+        <p class="caption" id="look-caption"></p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="facts">
+        <div><b>1</b><span data-i18n="facts.1">appel NB3 par style pour peindre les 12 vues</span></div>
+        <div><b data-i18n="facts.2.num">0,99</b><span data-i18n="facts.2">IoU des silhouettes peintes contre le rendu Blender</span></div>
+        <div><b data-i18n="facts.3.num">99,3 %</b><span data-i18n="facts.3">des texels vus par au moins une caméra</span></div>
+        <div><b data-i18n="usd.171approx">≈ 1,71 $</b><span data-i18n="facts.4">de générations retenues pour le concept, le maillage et les quatre styles</span></div>
+      </div>
+    </section>
+
+    <main id="process">
+      <article class="step">
+        <div class="num">01</div>
+        <div class="body">
+          <h2 data-i18n="s1.h">Un concept en rotation, généré par NB3</h2>
+          <p data-i18n-html="s1.p">
+            Une créature originale (une brute souterraine dans l'esprit des Locust) demandée directement en
+            <em>planche de rotation</em> : face, gauche, dos, droite, même échelle et même pose. C'est l'entrée du
+            générateur 3D, pas encore la texture.
+          </p>
+          <figure class="wide">
+            <img width="2400" height="600" src="./assets/turnaround.jpg" alt="Planche de rotation en 4 vues générée par Nano Banana 3" data-i18n-alt="s1.alt" loading="lazy" />
+            <figcaption data-i18n="s1.cap">1 appel NB3, format 4:1, 8192 × 2048 · ≈ 0,13 $</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">02</div>
+        <div class="body">
+          <h2 data-i18n="s2.h">Un maillage nu avec Tripo H3.5</h2>
+          <p data-i18n-html="s2.p">
+            Les quatre vues partent sur <code>tripo3d/h3.5/multiview-to-3d</code> (fal) avec
+            <code>texture: false, pbr: false</code>. On ne veut que la forme : 2 millions de triangles en 3 minutes
+            pour 0,30 $. Le maillage est ensuite décimé à 80 k faces, tourné face −Y, et déplié avec
+            <strong>xatlas</strong>. Le Smart UV Project de Blender n'occupait que 1 à 22 % de l'atlas sur ce maillage
+            triangulé ; xatlas en occupe 79 %.
+          </p>
+          <div class="pair">
+            <figure>
+              <video width="720" height="960" src="./assets/clay.mp4" poster="./assets/clay_poster.jpg" autoplay muted loop playsinline></video>
+              <figcaption data-i18n="s2.cap">Le maillage tel que Tripo le rend, sans texture</figcaption>
+            </figure>
+            <ul class="specs">
+              <li data-i18n-html="s2.spec.in"><span>Entrée</span>4 vues · ordre face, gauche, dos, droite</li>
+              <li data-i18n-html="s2.spec.raw"><span>Sortie brute</span>1 005 026 sommets · 1 969 306 triangles</li>
+              <li data-i18n-html="s2.spec.dec"><span>Après décimation</span>80 000 faces · 1,5 Mo en glb Draco</li>
+              <li data-i18n-html="s2.spec.uv"><span>UV</span>xatlas · 3 219 îlots · 79 % de remplissage</li>
+              <li data-i18n-html="s2.spec.cost"><span>Coût</span>0,30 $ (sans texture)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">03</div>
+        <div class="body">
+          <h2 data-i18n="s3.h">Douze caméras connues</h2>
+          <p data-i18n="s3.p">
+            Blender rend le maillage gris depuis douze caméras dont on garde les matrices exactes : huit autour à +5°,
+            face et dos plongeants à +45°, face et dos en contre-plongée à −35° pour le dessous des bras et du menton.
+            Ce sont ces caméras qui permettront de renvoyer chaque pixel peint au bon endroit. Le viewer ci-dessous
+            les montre avec la tuile que chacune a vue.
+          </p>
+          <div class="stage stage-rig">
+            <div class="canvas-host" id="rig-canvas"><div class="loading" data-i18n="loading.short">Chargement…</div></div>
+            <div class="toolbar">
+              <div class="seg" data-group="tiles">
+                <button data-tiles="clay" data-i18n="tiles.clay">Tuiles argile</button>
+                <button data-tiles="realistic" class="on" data-i18n="tiles.realistic">Tuiles peintes</button>
+                <button data-tiles="delft" data-i18n="tiles.delft">Tuiles Delft</button>
+                <button data-tiles="tin" data-i18n="tiles.tin">Tuiles tôle</button>
+                <button data-tiles="alebrije" data-i18n="tiles.alebrije">Tuiles alebrije</button>
+                <button data-tiles="normals" data-i18n="tiles.normals">Tuiles normales</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">04</div>
+        <div class="body">
+          <h2 data-i18n="s4.h">Une seule planche, un seul appel</h2>
+          <p data-i18n-html="s4.p">
+            Les douze rendus sont assemblés en une grille 4 × 3 (4096 × 3072). NB3 reçoit cette planche et une
+            consigne stricte : peindre la créature dans chaque tuile, <em>sans bouger une seule silhouette</em>, avec
+            les mêmes couleurs pour la même partie du corps dans toutes les tuiles, sous une lumière plate de capture
+            d'albédo. Les douze vues sont peintes ensemble, donc elles se ressemblent. Changer de style revient à changer de prompt : la même planche d'argile a donné une créature réaliste, une porcelaine de Delft, un jouet en tôle des années 50 et un alebrije mexicain.
+          </p>
+          <div class="compare" id="compare">
+            <img class="under" src="./assets/sheet_clay.jpg" alt="Planche des 12 vues d'argile" data-i18n-alt="s4.alt.clay" />
+            <img class="over" src="./assets/sheet_realistic.jpg" alt="Planche peinte par Nano Banana 3" data-i18n-alt="s4.alt.painted" />
+            <div class="handle"><span></span></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Avant / après" data-i18n-aria="s4.range" />
+          </div>
+          <div class="toolbar toolbar-inline">
+            <div class="seg" data-group="compare">
+              <button data-sheet="realistic" class="on" data-i18n="look.realistic">Réaliste</button>
+              <button data-sheet="delft" data-i18n="look.delft">Delft · kintsugi</button>
+              <button data-sheet="tin" data-i18n="look.tin">Jouet en tôle</button>
+              <button data-sheet="alebrije" data-i18n="look.alebrije">Alebrije</button>
+              <button data-sheet="normals" data-i18n="sheet.normals">Normales</button>
+            </div>
+            <span class="note" data-i18n="s4.note">Glisser le curseur : argile à gauche, NB3 à droite</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">05</div>
+        <div class="body">
+          <h2 data-i18n="s5.h">Les normales, alignées elles aussi</h2>
+          <p data-i18n-html="s5.p">
+            Pour le style réaliste, un second appel demande la <em>carte des normales</em> de la planche peinte, au
+            même cadrage. NB3 suit la convention imposée par le prompt (rouge = +X, vert = +Y, bleu = vers la caméra) :
+            avec ce décodage, l'écart moyen aux normales géométriques est de 17,7°, détail inventé compris. En
+            décodant avec l'autre convention, on tombe à 55,5°. Les basses fréquences sont ensuite recalées sur le
+            maillage pour ne garder de NB3 que le détail (fissures, rivets, bords de plaques).
+          </p>
+          <p data-i18n-html="s5.p2">
+            Nouveauté de la version 2 : un troisième appel demande une <em>segmentation des matériaux</em> de la
+            planche peinte, en aplats sans ombre : peau en rouge, chitine en bleu, fer en vert, griffes en jaune, yeux
+            et bouche en magenta. Projetée comme les autres planches (k = 12 pour garder des frontières nettes), elle
+            donne un masque par matériau sur l'atlas. On en tire une carte ORM au format glTF : occlusion ambiante
+            cuite dans Blender (R), rugosité par matériau modulée par l'albédo et la rouille détectée (G), métal pour
+            le fer nu (B). La peau devient mate, la chitine vernie, le fer brille là où il n'est pas rouillé.
+          </p>
+          <div class="trio">
+            <figure>
+              <img width="2048" height="1536" src="./assets/sheet_matid.jpg" alt="Planche de segmentation des matériaux" data-i18n-alt="s5.alt.matid" loading="lazy" />
+              <figcaption data-i18n="s5.cap.matid">IDs matériaux peints par NB3, même cadrage que la planche</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/uv_roughness.jpg" alt="Carte de rugosité" data-i18n-alt="s5.alt.rough" loading="lazy" />
+              <figcaption data-i18n="s5.cap.rough">Rugosité (canal G de l'ORM) : sombre = brillant</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/uv_ao.jpg" alt="Carte d'occlusion ambiante" data-i18n-alt="s5.alt.ao" loading="lazy" />
+              <figcaption data-i18n="s5.cap.ao">Occlusion ambiante (canal R, bake Blender)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">06</div>
+        <div class="body">
+          <h2 data-i18n="s6.h">Contrôle : les silhouettes n'ont pas bougé</h2>
+          <p data-i18n="s6.p">
+            Avant de projeter quoi que ce soit, chaque tuile est comparée à la silhouette Blender. C'est le test qui
+            dit si une planche est utilisable telle quelle.
+          </p>
+          <div class="table-wrap">
+            <table id="align-table">
+              <thead>
+                <tr><th data-i18n="th.view">Vue</th><th data-i18n="th.camera">Caméra</th><th data-i18n="look.realistic">Réaliste</th><th>Delft</th><th data-i18n="th.tin">Tôle</th><th data-i18n="look.alebrije">Alebrije</th><th data-i18n="sheet.normals">Normales</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note" data-i18n="s6.note">IoU = intersection / union des silhouettes · décalage maximal du centroïde ≈ 1,24 px.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="num">07</div>
+        <div class="body">
+          <h2 data-i18n="s7.h">Retour sur le modèle</h2>
+          <p data-i18n-html="s7.p">
+            Pour chaque texel de l'atlas, on connaît sa position 3D et sa normale. On le projette dans les douze
+            caméras ; une vue compte si le point y est visible (test de profondeur) et pèse
+            <code>max(n·v, 0)<sup>k</sup></code>, l'angle sous lequel elle le voit. Les vues sont mélangées
+            (k = 4 pour le réaliste, k = 10 pour les styles à motifs, Delft, tôle et alebrije, afin que les motifs ne se dédoublent pas). Les rares texels
+            invisibles sont comblés par une pyramide pull-push, et la normal map passe en espace tangent par un bake
+            MikkTSpace, comme dans un moteur de jeu.
+          </p>
+          <div class="trio">
+            <figure>
+              <img width="1024" height="1024" src="./assets/uv_unfilled.jpg" alt="Atlas avant remplissage" data-i18n-alt="s7.alt.unfilled" loading="lazy" />
+              <figcaption data-i18n="s7.cap.unfilled">L'atlas après projection, avant remplissage (réaliste)</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/uv_best_view.jpg" alt="Vue gagnante par texel" data-i18n-alt="s7.alt.best" loading="lazy" />
+              <figcaption data-i18n="s7.cap.best">Quelle caméra a fourni chaque texel</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/uv_view_count.jpg" alt="Nombre de vues par texel" data-i18n-alt="s7.alt.count" loading="lazy" />
+              <figcaption data-i18n="s7.cap.count">Nombre de vues par texel : bleu 1, vert 2, rouge 4 et plus</figcaption>
+            </figure>
+          </div>
+          <div class="trio">
+            <figure>
+              <img width="1024" height="1024" src="./assets/albedo_realistic.jpg" alt="Albédo réaliste" data-i18n-alt="s7.alt.albedo" loading="lazy" />
+              <figcaption data-i18n="s7.cap.albedo">Albédo réaliste · 4096²</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/normal_realistic.jpg" alt="Normal map tangente" data-i18n-alt="s7.alt.normal" loading="lazy" />
+              <figcaption data-i18n="s7.cap.normal">Normal map tangente (OpenGL) issue de NB3</figcaption>
+            </figure>
+            <figure>
+              <img width="1024" height="1024" src="./assets/albedo_delft.jpg" alt="Albédo Delft" data-i18n-alt="s7.alt.delft" loading="lazy" />
+              <figcaption data-i18n="s7.cap.delft">Albédo Delft · kintsugi</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="results" id="results">
+      <h2 data-i18n="results.h">Turntables</h2>
+      <p data-i18n="results.p">Rendu Cycles du modèle final, éclairage de studio. La même géométrie, cinq peaux : quatre planches NB3 et l'argile de départ.</p>
+      <div class="tt">
+        <figure>
+          <video width="720" height="960" src="./assets/clay.mp4" poster="./assets/clay_poster.jpg" autoplay muted loop playsinline></video>
+          <figcaption data-i18n="tt.clay">Argile · sortie Tripo</figcaption>
+        </figure>
+        <figure>
+          <video width="720" height="960" src="./assets/realistic.mp4" poster="./assets/realistic_poster.jpg" autoplay muted loop playsinline></video>
+          <figcaption data-i18n="tt.realistic">Réaliste · albédo, normales et ORM issus de NB3</figcaption>
+        </figure>
+        <figure>
+          <video width="720" height="960" src="./assets/delft.mp4" poster="./assets/delft_poster.jpg" autoplay muted loop playsinline></video>
+          <figcaption data-i18n="tt.delft">Delft · kintsugi · vernis brillant</figcaption>
+        </figure>
+        <figure>
+          <video width="720" height="960" src="./assets/tin.mp4" poster="./assets/tin_poster.jpg" autoplay muted loop playsinline></video>
+          <figcaption data-i18n="tt.tin">Jouet en tôle lithographiée · années 50</figcaption>
+        </figure>
+        <figure>
+          <video width="720" height="960" src="./assets/alebrije.mp4" poster="./assets/alebrije_poster.jpg" autoplay muted loop playsinline></video>
+          <figcaption data-i18n="tt.alebrije">Alebrije · bois peint de Oaxaca</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="numbers" id="numbers">
+      <div class="col">
+        <h2 data-i18n="costs.h">Ce que ça a coûté</h2>
+        <table class="costs">
+          <tbody>
+            <tr><td data-i18n="costs.concept">Concept en rotation</td><td>NB3 · 4:1 · 8192 × 2048</td><td data-i18n="usd.013">0,13 $</td></tr>
+            <tr><td data-i18n="costs.mesh">Maillage sans texture</td><td>Tripo H3.5 multiview</td><td data-i18n="usd.030">0,30 $</td></tr>
+            <tr><td data-i18n="costs.realistic">Planche peinte réaliste</td><td>NB3 · 4:3 · 8K</td><td data-i18n="usd.038">0,38 $</td></tr>
+            <tr><td data-i18n="costs.normals">Planche des normales</td><td>NB3 · 4:3 · 8K</td><td data-i18n="usd.038">0,38 $</td></tr>
+            <tr><td data-i18n="costs.matid">Planche des matériaux</td><td>NB3 · 4:3 · 4K</td><td data-i18n="usd.013">0,13 $</td></tr>
+            <tr><td data-i18n="costs.delft">Planche peinte Delft</td><td>NB3 · 4:3 · 4K</td><td data-i18n="usd.013">0,13 $</td></tr>
+            <tr><td data-i18n="costs.tin">Planche peinte jouet en tôle</td><td>NB3 · 4:3 · 4K</td><td data-i18n="usd.013">0,13 $</td></tr>
+            <tr><td data-i18n="costs.alebrije">Planche peinte alebrije</td><td>NB3 · 4:3 · 4K</td><td data-i18n="usd.013">0,13 $</td></tr>
+            <tr class="total"><td data-i18n="costs.total">Total</td><td></td><td data-i18n="usd.171approx">≈ 1,71 $</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <h2 data-i18n="limits.h">Limites</h2>
+        <ul class="limits">
+          <li data-i18n="limits.1">L'albédo garde un peu d'ombrage peint : NB3 « éclaire » toujours légèrement, même quand on lui demande une capture plate.</li>
+          <li data-i18n="limits.2">Les motifs détaillés (moulins, tulipes) peuvent varier d'une tuile à l'autre ; on privilégie alors la meilleure vue au lieu de mélanger.</li>
+          <li data-i18n="limits.3">Les zones jamais vues (aisselles, entrejambe, plante des pieds) sont comblées par diffusion, pas repeintes.</li>
+          <li data-i18n="limits.4">3 219 îlots UV : très bien pour un bake, moins pour retoucher la texture à la main.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p data-i18n="footer">
+        Pipeline : Nano Banana 3 (via treg) · Tripo H3.5 (fal) · Blender 5.3 en ligne de commande · xatlas · three.js.
+        Tous les assets sont précalculés : la page ne consomme aucun token.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

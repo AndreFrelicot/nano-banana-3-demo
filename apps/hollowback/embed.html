@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Hollowback 3D</title>
+  </head>
+  <body class="embedded">
+    <main>
+      <div class="canvas-host" id="model">
+        <div class="loading" role="status" data-i18n="hero.loading">Chargement du modèle…</div>
+      </div>
+      <fieldset disabled data-i18n-aria="tb.aria">
+        <div class="seg" id="looks">
+          <button data-look="realistic" data-i18n="look.realistic"></button>
+          <button data-look="delft" data-i18n="look.delft"></button>
+          <button data-look="tin" data-i18n="look.tin"></button>
+          <button data-look="alebrije" data-i18n="look.alebrije"></button>
+          <button data-look="clay" data-i18n="look.clay"></button>
+        </div>
+        <div class="seg">
+          <button id="normal" data-i18n="tb.normal"></button>
+          <button id="wire" data-i18n="tb.wire"></button>
+          <button id="spin" data-i18n="tb.spin"></button>
+          <button id="reset" data-i18n="tb.home"></button>
+        </div>
+      </fieldset>
+    </main>
+    <script type="module" src="./src/embed.ts"></script>
+  </body>
+</html>

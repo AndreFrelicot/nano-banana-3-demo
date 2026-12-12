@@ -1,0 +1,19 @@
+{
+  "name": "nano-banana-3-demo",
+  "private": true,
+  "packageManager": "pnpm@10.29.3",
+  "scripts": {
+    "preview": "pnpm build && vite preview --port 4173 --strictPort",
+    "build": "vite build && pnpm -r run build",
+    "lint": "eslint apps/*/src shared && tsc --noEmit --target es2022 --moduleResolution bundler --module esnext --skipLibCheck --strict shared/home.ts",
+    "deploy:cf": "pnpm lint && pnpm build && cf deploy dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "cf": "1.0.0-rc.4",
+    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.75.0",
+    "vite": "7.3.8"
+  },
+  "type": "module"
+}

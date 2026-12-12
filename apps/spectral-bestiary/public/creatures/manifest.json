@@ -1,0 +1,225 @@
+[
+  {
+    "id": "mushroom",
+    "name": "Champignon sporifère",
+    "latin": "Fungus saltans",
+    "sound": "Couinement, élan, atterrissage, trois cliquetis du chapeau, puis carillon de spores.",
+    "duration": 2.0,
+    "fmin": 60,
+    "fmax": 8000,
+    "sheet": "creatures/mushroom/sheet.webp",
+    "strip": "creatures/mushroom/strip.webp",
+    "native": {
+      "audio": "creatures/mushroom/native.wav",
+      "check": "creatures/mushroom/native.webp",
+      "gain": 0.9797747430129525
+    },
+    "legacy": {
+      "audio": "creatures/mushroom/sound.mp3",
+      "check": "creatures/mushroom/check.webp",
+      "gain": 1.0
+    },
+    "prompt": []
+  },
+  {
+    "id": "golem",
+    "name": "Golem de quartz",
+    "latin": "Lapis ambulans",
+    "sound": "Pas lourd, craquement cristallin, coup de poing au sol, puis résonance de cristal.",
+    "duration": 2.4,
+    "fmin": 40,
+    "fmax": 6000,
+    "sheet": "creatures/golem/sheet.webp",
+    "strip": "creatures/golem/strip.webp",
+    "native": {
+      "audio": "creatures/golem/native.wav",
+      "check": "creatures/golem/native.webp",
+      "gain": 0.9094191655467251
+    },
+    "legacy": {
+      "audio": "creatures/golem/sound.mp3",
+      "check": "creatures/golem/check.webp",
+      "gain": 1.0
+    },
+    "prompt": [
+      "0-11%: pure black silence.",
+      "11-22%: a faint low grinding rumble, dim violet haze below 200 Hz.",
+      "22-33%: heavy footstep thud: a short bright yellow-white burst concentrated below 150 Hz, fading through orange up to 1 kHz.",
+      "33-44%: crystalline crack: a dense cluster of thin bright magenta vertical crackle ticks spanning 2 kHz to 6 kHz.",
+      "44-56%: near silence, faint violet rumble below 120 Hz.",
+      "56-67%: massive ground slam: a wide bright yellow-white broadband burst from 40 Hz up to 3 kHz with orange spill up to 5 kHz.",
+      "67-100%: crystal resonance: three bright horizontal harmonic lines at 1.8 kHz, 3.6 kHz and 5.4 kHz starting yellow-white and slowly decaying through orange and magenta to violet, ending in pure black."
+    ]
+  },
+  {
+    "id": "salamander",
+    "name": "Salamandre de braise",
+    "latin": "Salamandra ignifera",
+    "sound": "Inspiration sifflante, souffle de feu rugissant, crépitements de braises.",
+    "duration": 2.0,
+    "fmin": 80,
+    "fmax": 9000,
+    "sheet": "creatures/salamander/sheet.webp",
+    "strip": "creatures/salamander/strip.webp",
+    "native": {
+      "audio": "creatures/salamander/native.wav",
+      "check": "creatures/salamander/native.webp",
+      "gain": 0.9635705410402197
+    },
+    "legacy": {
+      "audio": "creatures/salamander/sound.mp3",
+      "check": "creatures/salamander/check.webp",
+      "gain": 1.0
+    },
+    "prompt": [
+      "0-11%: pure black silence.",
+      "11-33%: inhale: a soft violet-magenta broadband hiss whose band rises from 500 Hz to 4 kHz, getting louder.",
+      "33-44%: tiny gap of near silence, then a sharp orange click at 44%.",
+      "44-78%: fire breath roar: a loud dense broadband texture filling 150 Hz to 6 kHz, bright orange and yellow-white in the 300 Hz to 2 kHz core, with fast flickering vertical striations.",
+      "throughout 44-90%: scattered tiny bright yellow crackle dots between 3 kHz and 9 kHz like embers popping.",
+      "78-100%: the roar decays through magenta to violet into pure black silence."
+    ]
+  },
+  {
+    "id": "owl",
+    "name": "Hibou des brumes",
+    "latin": "Strix nebulosa",
+    "sound": "Deux hululements graves et ronds, le second plus long.",
+    "duration": 2.2,
+    "fmin": 150,
+    "fmax": 4000,
+    "sheet": "creatures/owl/sheet.webp",
+    "strip": "creatures/owl/strip.webp",
+    "native": {
+      "audio": "creatures/owl/native.wav",
+      "check": "creatures/owl/native.webp",
+      "gain": 0.9053240534489512
+    },
+    "legacy": {
+      "audio": "creatures/owl/sound.mp3",
+      "check": "creatures/owl/check.webp",
+      "gain": 1.0
+    },
+    "prompt": [
+      "0-22%: pure black silence.",
+      "22-33%: first hoot: a bright yellow-white horizontal tone at 420 Hz with a slight downward bend at its end, with fainter orange harmonics at 840 Hz and magenta at 1260 Hz tracing the same contour.",
+      "33-44%: pure black silence.",
+      "44-78%: second long hoot: a bright tone starting at 440 Hz, rising slightly then gliding down to 380 Hz, with a gentle vibrato wobble, orange harmonic at double frequency and faint magenta third harmonic, plus a soft violet breathy haze between 1 kHz and 3 kHz.",
+      "78-100%: pure black silence."
+    ]
+  },
+  {
+    "id": "slime",
+    "name": "Gelée lunaire",
+    "latin": "Gelatina lunaris",
+    "sound": "Trois « bloups » descendants et un bruit de succion.",
+    "duration": 1.8,
+    "fmin": 100,
+    "fmax": 5000,
+    "sheet": "creatures/slime/sheet.webp",
+    "strip": "creatures/slime/strip.webp",
+    "native": {
+      "audio": "creatures/slime/native.wav",
+      "check": "creatures/slime/native.webp",
+      "gain": 1.0
+    },
+    "legacy": {
+      "audio": "creatures/slime/sound.mp3",
+      "check": "creatures/slime/check.webp",
+      "gain": 0.8786419093219959
+    },
+    "prompt": [
+      "0-11%: pure black silence.",
+      "11-33%: first bloop: a bright yellow-white tone gliding smoothly down from 1200 Hz to 350 Hz with a wobble, faint orange harmonic above it.",
+      "33-44%: black silence.",
+      "44-66%: second bloop: the same downward wobbly glide from 1000 Hz to 300 Hz, slightly louder.",
+      "66-78%: third short bloop from 900 Hz to 250 Hz.",
+      "78-90%: wet squelch: a short magenta-orange noisy burst between 300 Hz and 4 kHz with irregular texture.",
+      "90-100%: pure black silence."
+    ]
+  },
+  {
+    "id": "stormwisp",
+    "name": "Feu follet d'orage",
+    "latin": "Fulgur errans",
+    "sound": "Grésillement électrique, montée en charge, éclair sec, puis retombée crépitante.",
+    "duration": 1.6,
+    "fmin": 200,
+    "fmax": 10000,
+    "sheet": "creatures/stormwisp/sheet.webp",
+    "strip": "creatures/stormwisp/strip.webp",
+    "native": {
+      "audio": "creatures/stormwisp/native.wav",
+      "check": "creatures/stormwisp/native.webp",
+      "gain": 1.0
+    },
+    "legacy": {
+      "audio": "creatures/stormwisp/sound.mp3",
+      "check": "creatures/stormwisp/check.webp",
+      "gain": 0.9577068913168031
+    },
+    "prompt": [
+      "0-11%: faint violet buzz line at 600 Hz.",
+      "11-44%: charging: a bright orange tone sweeping smoothly upward from 500 Hz to 8 kHz, getting louder, with a buzzing violet haze around it.",
+      "44-56%: lightning strike: a very bright yellow-white vertical broadband line covering 200 Hz to 10 kHz, then a dense cluster of thinner magenta vertical crackle lines.",
+      "56-90%: residual crackle: irregular scattered short magenta and orange vertical ticks between 2 kHz and 9 kHz, getting sparser.",
+      "90-100%: pure black silence."
+    ]
+  },
+  {
+    "id": "frog",
+    "name": "Crapaud sorcier",
+    "latin": "Bufo magus",
+    "sound": "Coassements pulsés et graves, puis petit arpège magique.",
+    "duration": 2.4,
+    "fmin": 80,
+    "fmax": 8000,
+    "sheet": "creatures/frog/sheet.webp",
+    "strip": "creatures/frog/strip.webp",
+    "native": {
+      "audio": "creatures/frog/native.wav",
+      "check": "creatures/frog/native.webp",
+      "gain": 0.928878834708204
+    },
+    "legacy": {
+      "audio": "creatures/frog/sound.mp3",
+      "check": "creatures/frog/check.webp",
+      "gain": 1.0
+    },
+    "prompt": [
+      "0-11%: pure black silence.",
+      "11-33%: first croak: a low harmonic stack with fundamental at 180 Hz and harmonics at 360, 540, 720, 900 Hz, chopped into fast regular pulses (clear vertical striations), orange-yellow.",
+      "33-44%: black silence.",
+      "44-56%: second croak, the same pulsed harmonic stack, slightly louder.",
+      "56-66%: black silence.",
+      "66-90%: magic arpeggio: four short bright yellow-white tones stepping upward one after another at 1.6 kHz, 2 kHz, 2.4 kHz and 3.2 kHz, each with a faint orange harmonic and a tiny sparkle of dots around 6 to 8 kHz.",
+      "90-100%: pure black silence."
+    ]
+  },
+  {
+    "id": "bat",
+    "name": "Chauve-souris de cristal",
+    "latin": "Vespertilio vitreus",
+    "sound": "Battements d'ailes sourds et rafale de cris ultrasonores descendants.",
+    "duration": 1.6,
+    "fmin": 200,
+    "fmax": 12000,
+    "sheet": "creatures/bat/sheet.webp",
+    "strip": "creatures/bat/strip.webp",
+    "native": {
+      "audio": "creatures/bat/native.wav",
+      "check": "creatures/bat/native.webp",
+      "gain": 0.45733008564445493
+    },
+    "legacy": {
+      "audio": "creatures/bat/sound.mp3",
+      "check": "creatures/bat/check.webp",
+      "gain": 1.0
+    },
+    "prompt": [
+      "0-100%: soft wing flaps: a regular low dull pulse every 11% of time, short violet-magenta smudges below 400 Hz.",
+      "44-80%: a rapid series of eight very short steep chirps, each a thin bright yellow-white line sweeping sharply downward from 11 kHz to 4 kHz, evenly spaced.",
+      "everything else pure black silence."
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "horizon": 0.3259,
+  "scene": "scene.webp",
+  "plate": "plate.webp",
+  "nightPlate": "night_plate.webp",
+  "night": "night.webp",
+  "normals": "normals.webp",
+  "depth": "depth.png",
+  "plateDepth": "plate_depth.png",
+  "seg": "seg.png",
+  "emissive": "emissive.png",
+  "segLegend": [
+    {
+      "key": "sky",
+      "rgb": [
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "key": "sea",
+      "rgb": [
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "key": "light",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "key": "vegetation",
+      "rgb": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "key": "solid",
+      "rgb": [
+        255,
+        0,
+        0
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "file": "layer1.webp",
+      "name": "collines et phare",
+      "depth": [
+        0.302,
+        0.149,
+        0.388
+      ]
+    },
+    {
+      "file": "layer2.webp",
+      "name": "village",
+      "depth": [
+        0.427,
+        0.322,
+        0.745
+      ]
+    },
+    {
+      "file": "layer3.webp",
+      "name": "port",
+      "depth": [
+        0.522,
+        0.475,
+        0.608
+      ]
+    },
+    {
+      "file": "layer4.webp",
+      "name": "premier plan",
+      "depth": [
+        0.941,
+        0.733,
+        1.0
+      ]
+    }
+  ],
+  "lighthouse": [
+    0.737,
+    0.174
+  ],
+  "moon": [
+    0.648,
+    0.11
+  ]
+}
