@@ -1,10 +1,10 @@
 import "./devlog.css";
 
 const labels = {
-  fr: "Lire le devlog",
-  en: "Read the devlog",
-  es: "Leer el devlog",
-  "pt-BR": "Ler o devlog",
+  fr: "Lire l’article sur Nano Banana 3",
+  en: "Read the Nano Banana 3 article",
+  es: "Leer el artículo sobre Nano Banana 3",
+  "pt-BR": "Ler o artigo sobre o Nano Banana 3",
 };
 
 export function mountDevlog(i18n: {
@@ -19,7 +19,7 @@ export function mountDevlog(i18n: {
 
   function sync() {
     const locale = i18n.lang === "pt-BR" ? "pt" : i18n.lang;
-    const post = import.meta.env.VITE_DEVLOG_POST || "";
+    const post = import.meta.env.VITE_DEVLOG_POST ?? "2026/12/nano-banana-3-game-design/";
     link.href = `https://andrefrelicot.dev/${locale}/${post}`;
     link.hreflang = i18n.lang;
     link.title = labels[i18n.lang];

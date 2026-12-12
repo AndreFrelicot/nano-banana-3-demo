@@ -43,7 +43,7 @@ pnpm build
 
 The [demo menu](https://nb3.andrefrelicot.dev/) and all four apps are static assets of the `nano-banana-3-demo` Worker. The custom domain is declared in `cloudflare.config.ts`. After authenticating the Cloudflare CLI for the account that owns the zone, run `pnpm deploy:cf`. To validate the existing build without uploading it, run `pnpm exec cf deploy dist --dry-run`.
 
-The devlog buttons currently link to the localized homepages. Once the post is live in all four languages, set `VITE_DEVLOG_POST=2026/12/nano-banana-3-game-design/` for the build to link directly to the article. Keep the trailing slash. The article itself deploys separately.
+The menu and demo headers link to the [Nano Banana 3 article](https://andrefrelicot.dev/en/2026/12/nano-banana-3-game-design/) in the selected language. To override the destination, set `VITE_DEVLOG_POST` to a path relative to the language directory, including the trailing slash. The article itself deploys separately.
 
 Append `?lang=fr`, `?lang=en`, `?lang=es` or `?lang=pt-BR` before any fragment. In an iframe, `/seven-sights/?lang=fr&embed=1` opens directly on the lantern, keeps the full scene in view and omits the duplicate devlog navigation. The parent article mounts the frame only on demand.
 
