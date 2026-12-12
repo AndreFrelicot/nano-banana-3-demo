@@ -10,6 +10,12 @@
   --sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
+/* Keep long presses in the game, including on labels and scrollable panels. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--paper); font: 15px/1.4 var(--sans); }
 canvas#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; touch-action: none; }
 button { font: inherit; color: inherit; }
