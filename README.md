@@ -1,13 +1,17 @@
 # Nano Banana 3 Demo
 
-Four static browser projects share one pnpm workspace. The WebGL apps use maps and models prepared offline. The bestiary plays sounds reconstructed from painted spectrograms. Visitors need no model credentials.
+[![Illustrated montage of the Hollowback in bronze armor and Delft porcelain, the Seven Sights workshop, the Living Painting harbor and a Spectral Bestiary spectrogram](docs/demos.png)](https://nb3.andrefrelicot.dev/)
 
-| Source | Published path | Experience |
+[Try the demos](https://nb3.andrefrelicot.dev/) · [Read the devlog](https://andrefrelicot.dev/en/2026/12/nano-banana-3-game-design/)
+
+Four browser experiments explore how to use images generated with Nano Banana 3 in game development. All assets are prepared offline. The demos run without an API key.
+
+| Live demo | Source | What to try |
 | --- | --- | --- |
-| `apps/seven-sights` | `/seven-sights/` | Find seven secrets in the alchemist’s workshop. |
-| `apps/living-painting` | `/living-painting/` | Scrub through a day in a painted harbor. Use `#h=6` for sunrise. |
-| `apps/hollowback` | `/hollowback/` | Standalone 3D article with four finishes and a twelve-camera rig. Use `#process` for the breakdown. |
-| `apps/spectral-bestiary` | `/spectral-bestiary/` | Hear eight creatures. Use `#frog` for the wizard toad. |
+| [Hollowback](https://nb3.andrefrelicot.dev/hollowback/?lang=en) | [`apps/hollowback`](apps/hollowback/) | Compare four textures on one 3D mesh and inspect the [twelve-camera projection process](https://nb3.andrefrelicot.dev/hollowback/?lang=en#process). |
+| [Seven Sights](https://nb3.andrefrelicot.dev/seven-sights/?lang=en) | [`apps/seven-sights`](apps/seven-sights/) | Switch between seven views of the workshop to see how normals, depth and segmentation affect gameplay. |
+| [Living Painting](https://nb3.andrefrelicot.dev/living-painting/?lang=en#h=6) | [`apps/living-painting`](apps/living-painting/) | Move the sun over a painted harbor and watch the light, fog and reflections change. |
+| [Spectral Bestiary](https://nb3.andrefrelicot.dev/spectral-bestiary/?lang=en#frog) | [`apps/spectral-bestiary`](apps/spectral-bestiary/) | Listen to eight creature sounds reconstructed from painted spectrograms. |
 
 ## Development
 
